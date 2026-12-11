@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dead Sector — Last Stand</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game" aria-label="Zombie survival game"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="brand-mark">DS</div>
+          <div class="health-panel">
+            <div class="health-meta"><span>VITALS</span><b id="health-text">100</b></div>
+            <div class="bar"><div id="health-bar"></div></div>
+          </div>
+        </div>
+        <div class="hud-center">
+          <span id="wave-label">WAVE 1</span>
+          <div class="wave-progress"><div id="wave-progress"></div></div>
+          <small id="enemy-count">0 HOSTILES</small>
+        </div>
+        <div class="hud-right">
+          <div class="ammo">
+            <span id="ammo-count">12</span>
+            <small>/ <b id="reserve-count">120</b></small>
+          </div>
+          <button id="reload-btn" title="Reload">R</button>
+        </div>
+      </div>
+
+      <div id="crosshair"></div>
+
+      <section id="menu" class="overlay active">
+        <div class="menu-vignette"></div>
+        <div class="menu-content">
+          <p class="eyebrow">OPERATION 41 // 02:17</p>
+          <h1><span>DEAD</span><strong>SECTOR</strong></h1>
+          <p class="tagline">THE CITY DIDN'T FALL QUIETLY.</p>
+          <button id="start-btn" class="primary"><span>DEPLOY</span><kbd>ENTER</kbd></button>
+          <div class="controls">
+            <div><kbd>WASD</kbd><span>MOVE</span></div>
+            <div><kbd>MOUSE</kbd><span>AIM / FIRE</span></div>
+            <div><kbd>R</kbd><span>RELOAD</span></div>
+            <div><kbd>SHIFT</kbd><span>DASH</span></div>
+          </div>
+        </div>
+        <div class="menu-footer">
+          <span>BLACKSITE 7</span>
+          <span class="status"><i></i> SYSTEM READY</span>
+        </div>
+      </section>
+
+      <section id="pause-menu" class="overlay">
+        <div class="modal">
+          <p class="eyebrow">SYSTEM</p>
+          <h2>PAUSED</h2>
+          <button id="resume-btn" class="primary"><span>RESUME</span><kbd>ESC</kbd></button>
+          <button id="restart-btn" class="secondary">RESTART OPERATION</button>
+        </div>
+      </section>
+
+      <section id="upgrade-menu" class="overlay">
+        <div class="upgrade-content">
+          <p class="eyebrow">WAVE CLEARED</p>
+          <h2>FIELD UPLINK</h2>
+          <p>Choose one augmentation</p>
+          <div id="upgrade-grid"></div>
+        </div>
+      </section>
+
+      <section id="game-over" class="overlay">
+        <div class="modal">
+          <p class="eyebrow">SIGNAL LOST</p>
+          <h2>OPERATIVE DOWN</h2>
+          <div class="results">
+            <div><span>WAVE</span><b id="final-wave">1</b></div>
+            <div><span>KILLS</span><b id="final-kills">0</b></div>
+            <div><span>SCORE</span><b id="final-score">0</b></div>
+          </div>
+          <button id="retry-btn" class="primary"><span>REDEPLOY</span><kbd>ENTER</kbd></button>
+        </div>
+      </section>
+    </main>
+    <script src="three.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
